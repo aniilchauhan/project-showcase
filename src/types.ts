@@ -23,6 +23,8 @@ export interface Project {
   story: Story;
   /** Paths under public/. The first image is the cover. */
   images: string[];
+  /** Short MP4 under public/. Its poster is a .webp with the same name. */
+  video?: string;
   /** Phone screenshots, shown in a row. */
   screens?: Screen[];
   /** Only set this when the page is public and opens. */

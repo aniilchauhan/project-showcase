@@ -5,6 +5,7 @@ import {
 } from 'lucide-react';
 import { motion } from 'motion/react';
 import { PROJECTS } from '../data/projects';
+import DemoVideo from '../components/DemoVideo';
 import Gallery from '../components/Gallery';
 import PhoneScreens from '../components/PhoneScreens';
 import { DEMOS, DemoPanel } from '../components/demos';
@@ -92,6 +93,8 @@ export default function ProjectDetails() {
             >
               <Gallery key={project.id} images={project.images} title={project.title} />
             </motion.div>
+
+            {project.video && <DemoVideo key={project.id} src={project.video} title={project.title} />}
 
             {demo && (
               <section className="flex flex-col gap-6">
