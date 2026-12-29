@@ -61,6 +61,25 @@ export const PROJECTS: Project[] = [
     updatedAt: '2026-12-27',
   },
   {
+    id: 'our-little-world',
+    title: 'Our Little World',
+    shortDescription: 'A private, encrypted chat app made for just two people.',
+    fullDescription:
+      'One partner starts a space and invites the other with a link or QR code. After that, the space belongs to the two of them: chat, calls, shared memories, moods and small games in one place.',
+    highlights: [
+      'Messages are encrypted on the device before they are sent',
+      'Real-time chat with voice notes, photos, reactions and scheduled messages',
+      'Voice and video calls over WebRTC',
+      'Shared memories, daily questions, and games such as Ludo and Connect 4',
+    ],
+    images: ['/projects/littleworld-1.webp'],
+    category: 'Mobile App',
+    tags: ['Couples', 'Messaging', 'Encryption', 'PWA'],
+    techStack: ['React Native', 'Expo', 'TypeScript', 'Node.js', 'Socket.IO', 'MongoDB', 'WebRTC'],
+    isFeatured: false,
+    updatedAt: '2026-12-29',
+  },
+  {
     id: 'shortlist',
     title: 'Shortlist',
     shortDescription: 'An Android job-search workspace that ranks matches, drafts application kits and tracks progress.',
