@@ -5,6 +5,8 @@ import {
 } from 'lucide-react';
 import { motion } from 'motion/react';
 import { PROJECTS } from '../data/projects';
+import Gallery from '../components/Gallery';
+import { DEMOS, DemoPanel } from '../components/demos';
 import { fetchGitHubStats, type GitHubStats } from '../services/githubService';
 
 export default function ProjectDetails() {
@@ -32,6 +34,12 @@ export default function ProjectDetails() {
       </div>
     );
   }
+
+  const index = PROJECTS.indexOf(project);
+  const previous = PROJECTS[(index - 1 + PROJECTS.length) % PROJECTS.length];
+  const next = PROJECTS[(index + 1) % PROJECTS.length];
+  const demo = DEMOS.find(d => d.id === project.id);
+  const nextClass = 'min-w-0 flex flex-col gap-1 p-5 rounded-2xl border border-slate-200 bg-white hover:border-primary-500 transition-colors dark:border-slate-800 dark:bg-slate-900';
 
   const handleCopy = async () => {
     try {
@@ -80,14 +88,19 @@ export default function ProjectDetails() {
             <motion.div
               initial={{ opacity: 0, scale: 0.98 }}
               animate={{ opacity: 1, scale: 1 }}
-              className="rounded-[3rem] overflow-hidden border border-slate-100 shadow-2xl dark:border-slate-800"
             >
-              <img
-                src={project.images[0]}
-                alt={project.title}
-                className="w-full"
-              />
+              <Gallery key={project.id} images={project.images} title={project.title} />
             </motion.div>
+
+            {demo && (
+              <section className="flex flex-col gap-6">
+                <div className="flex flex-col gap-2">
+                  <h2 className="text-3xl font-bold">Try it: {demo.title.toLowerCase()}</h2>
+                  <p className="text-slate-600 text-lg dark:text-slate-300">{demo.description}</p>
+                </div>
+                <DemoPanel key={demo.id} demo={demo} />
+              </section>
+            )}
 
             {/* Full Description */}
             <div className="flex flex-col gap-6">
@@ -111,12 +124,17 @@ export default function ProjectDetails() {
               </ul>
             </div>
 
-            {/* More screenshots */}
-            {project.images.slice(1).map((img, i) => (
-              <div key={img} className="rounded-[2rem] overflow-hidden border border-slate-100 shadow-lg dark:border-slate-800">
-                <img src={img} alt={`${project.title} screenshot ${i + 2}`} loading="lazy" className="w-full" />
-              </div>
-            ))}
+            {/* Previous and next project */}
+            <nav aria-label="More projects" className="grid grid-cols-2 gap-4 pt-10 border-t border-slate-200 dark:border-slate-800">
+              <Link to={`/projects/${previous.id}`} className={nextClass}>
+                <span className="flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400"><ArrowLeft className="w-4 h-4" /> Previous</span>
+                <span className="font-bold">{previous.title}</span>
+              </Link>
+              <Link to={`/projects/${next.id}`} className={`${nextClass} items-end text-right`}>
+                <span className="flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400">Next <ArrowRight className="w-4 h-4" /></span>
+                <span className="font-bold">{next.title}</span>
+              </Link>
+            </nav>
           </div>
 
           {/* Sidebar */}
@@ -192,9 +210,14 @@ export default function ProjectDetails() {
                   </div>
                   <div className="flex flex-wrap gap-2">
                     {project.techStack.map(tech => (
-                      <span key={tech} className="px-3 py-1.5 bg-slate-50 border border-slate-100 rounded-xl text-xs font-medium text-slate-600 dark:bg-slate-800 dark:border-slate-800 dark:text-slate-300">
+                      <Link
+                        key={tech}
+                        to={`/projects?tech=${encodeURIComponent(tech)}`}
+                        title={`Projects using ${tech}`}
+                        className="px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-600 hover:border-primary-500 hover:text-primary-600 transition-colors dark:bg-slate-800 dark:border-slate-700 dark:text-slate-300 dark:hover:text-primary-300"
+                      >
                         {tech}
-                      </span>
+                      </Link>
                     ))}
                   </div>
                 </div>

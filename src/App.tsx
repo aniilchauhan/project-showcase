@@ -1,9 +1,11 @@
-import React from 'react';
+import React, { useCallback, useState } from 'react';
+import { MotionConfig } from 'motion/react';
 import { Routes, Route } from 'react-router-dom';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
 import ScrollToTop from './components/ScrollToTop';
 import Chatbot from './components/Chatbot';
+import CommandPalette from './components/CommandPalette';
 
 // Pages
 import Home from './pages/Home';
@@ -12,10 +14,14 @@ import ProjectDetails from './pages/ProjectDetails';
 import Contact from './pages/Contact';
 
 export default function App() {
+  const [searchOpen, setSearchOpen] = useState(false);
+  const openSearch = useCallback(() => setSearchOpen(true), []);
+
   return (
+    <MotionConfig reducedMotion="user">
     <div className="flex flex-col min-h-screen">
       <ScrollToTop />
-      <Navbar />
+      <Navbar onSearch={openSearch} />
       <main className="flex-grow">
         <Routes>
           <Route path="/" element={<Home />} />
@@ -27,7 +33,9 @@ export default function App() {
       </main>
       <Footer />
       <Chatbot />
+      <CommandPalette open={searchOpen} onOpenChange={setSearchOpen} />
     </div>
+    </MotionConfig>
   );
 }
 

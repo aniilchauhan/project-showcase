@@ -1,11 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, Code2, Rocket, Send, Moon, Sun } from 'lucide-react';
+import { Menu, X, Code2, Rocket, Send, Moon, Sun, Search } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { cn } from '../../lib/utils';
 import { useTheme } from '../../hooks/useTheme';
 
-export default function Navbar() {
+const SHORTCUT = /Mac|iPhone|iPad/.test(navigator.userAgent) ? '⌘K' : 'Ctrl K';
+
+export default function Navbar({ onSearch }: { onSearch: () => void }) {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
@@ -57,6 +59,14 @@ export default function Navbar() {
               </Link>
             ))}
             
+            <button
+              onClick={onSearch}
+              className="flex items-center gap-2 px-4 py-2.5 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 rounded-xl text-sm hover:text-primary-600 transition-colors"
+            >
+              <Search className="w-4 h-4" /> Search
+              <kbd className="font-sans text-xs text-slate-500 dark:text-slate-400">{SHORTCUT}</kbd>
+            </button>
+
             <button 
               onClick={toggleTheme}
               aria-label="Switch theme"
@@ -75,6 +85,9 @@ export default function Navbar() {
 
           {/* Mobile controls */}
           <div className="md:hidden flex items-center gap-1">
+            <button onClick={onSearch} aria-label="Search" className="p-2 text-slate-600 dark:text-slate-300">
+              <Search className="w-5 h-5" />
+            </button>
             <button onClick={toggleTheme} aria-label="Switch theme" className="p-2 text-slate-600 dark:text-slate-300">
               {theme === 'light' ? <Moon className="w-5 h-5" /> : <Sun className="w-5 h-5" />}
             </button>

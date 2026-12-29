@@ -1,17 +1,36 @@
 import React, { useState } from 'react';
 import { Search } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
 import { useSearchParams } from 'react-router-dom';
 import { CATEGORIES, PROJECTS } from '../data/projects';
 import ProjectCard from '../components/ProjectCard';
 import { cn } from '../lib/utils';
 import { Category } from '../types';
 
+// Technologies used in more than one project, most used first.
+const TECH = [...new Set(PROJECTS.flatMap(p => p.techStack))]
+  .map(name => ({ name, count: PROJECTS.filter(p => p.techStack.includes(name)).length }))
+  .filter(t => t.count > 1)
+  .sort((a, b) => b.count - a.count);
+
 export default function Projects() {
   const [searchParams, setSearchParams] = useSearchParams();
   const [searchQuery, setSearchQuery] = useState('');
   const activeCategory = CATEGORIES.find(c => c === searchParams.get('category')) ?? 'All';
+  const activeTech = PROJECTS.flatMap(p => p.techStack).find(t => t === searchParams.get('tech'));
+  const setParam = (name: 'category' | 'tech', value: string | null) =>
+    setSearchParams(prev => {
+      const params = new URLSearchParams(prev);
+      if (value) params.set(name, value);
+      else params.delete(name);
+      return params;
+    }, { replace: true });
   const setActiveCategory = (category: Category | 'All') =>
-    setSearchParams(category === 'All' ? {} : { category });
+    setParam('category', category === 'All' ? null : category);
+  // A link from a project page can pick a technology that only one project uses.
+  const techOptions = activeTech && !TECH.some(t => t.name === activeTech)
+    ? [...TECH, { name: activeTech, count: 1 }]
+    : TECH;
 
   const filteredProjects = PROJECTS.filter(project => {
     const query = searchQuery.trim().toLowerCase();
@@ -20,7 +39,9 @@ export default function Projects() {
     
     const matchesCategory = activeCategory === 'All' || project.category === activeCategory;
 
-    return matchesSearch && matchesCategory;
+    const matchesTech = !activeTech || project.techStack.includes(activeTech);
+
+    return matchesSearch && matchesCategory && matchesTech;
   });
 
   return (
@@ -34,7 +55,7 @@ export default function Projects() {
       </div>
 
       {/* Filter Bar */}
-      <div className="flex flex-col lg:flex-row gap-6 mb-12">
+      <div className="flex flex-col lg:flex-row gap-6 mb-6">
         <div className="relative flex-1 group">
           <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400 group-focus-within:text-primary-600 transition-colors" />
           <input
@@ -72,12 +93,37 @@ export default function Projects() {
         </div>
       </div>
 
+      <div role="group" aria-label="Filter by technology" className="flex flex-wrap gap-2 mb-6">
+        {techOptions.map(({ name, count }) => (
+          <button
+            key={name}
+            onClick={() => setParam('tech', activeTech === name ? null : name)}
+            aria-pressed={activeTech === name}
+            className={cn(
+              'px-4 py-2 rounded-full border text-sm font-medium transition-colors',
+              activeTech === name
+                ? 'bg-primary-600 border-primary-600 text-white'
+                : 'bg-white border-slate-200 text-slate-600 hover:border-primary-400 hover:text-primary-600 dark:bg-slate-900 dark:border-slate-700 dark:text-slate-300 dark:hover:text-primary-300'
+            )}
+          >
+            {name} <span className="opacity-70">{count}</span>
+          </button>
+        ))}
+      </div>
+      <p aria-live="polite" className="mb-8 text-sm text-slate-500 dark:text-slate-400">
+        {filteredProjects.length} {filteredProjects.length === 1 ? 'project' : 'projects'}
+      </p>
+
       {/* Grid */}
       {filteredProjects.length > 0 ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {filteredProjects.map((project) => (
-            <ProjectCard key={project.id} project={project} />
-          ))}
+          <AnimatePresence mode="popLayout" initial={false}>
+            {filteredProjects.map((project) => (
+              <motion.div key={project.id} layout exit={{ opacity: 0, scale: 0.95 }} transition={{ duration: 0.25 }}>
+                <ProjectCard project={project} />
+              </motion.div>
+            ))}
+          </AnimatePresence>
         </div>
       ) : (
         <div className="py-20 text-center flex flex-col items-center gap-6">
@@ -89,7 +135,7 @@ export default function Projects() {
             <p className="text-slate-500 mt-2 dark:text-slate-400">Try adjusting your filters or search query.</p>
           </div>
           <button
-            onClick={() => { setSearchQuery(''); setActiveCategory('All'); }}
+            onClick={() => { setSearchQuery(''); setSearchParams({}, { replace: true }); }}
             className="text-primary-600 font-bold underline underline-offset-4"
           >
             Clear all filters

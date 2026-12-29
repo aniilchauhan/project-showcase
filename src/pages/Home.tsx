@@ -4,6 +4,8 @@ import { ArrowRight, Star, Smartphone, Sparkles, Monitor } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { PROJECTS } from '../data/projects';
 import ProjectCard from '../components/ProjectCard';
+import HeroShowcase from '../components/HeroShowcase';
+import TryDemos from '../components/TryDemos';
 
 export default function Home() {
   const featuredProjects = PROJECTS.filter(p => p.isFeatured);
@@ -70,15 +72,11 @@ export default function Home() {
           className="mt-16 relative"
         >
           <div className="absolute -inset-4 bg-gradient-to-r from-primary-500/10 to-indigo-500/10 blur-3xl rounded-[3rem] -z-10" />
-          <div className="rounded-[2.5rem] overflow-hidden border-8 border-white shadow-2xl bg-white aspect-video md:aspect-[21/9] dark:border-slate-800 dark:bg-slate-900">
-            <img
-              src="/projects/storyloom-1.webp"
-              alt="Storyloom video editor"
-              className="w-full h-full object-cover object-top"
-            />
-          </div>
+          <HeroShowcase />
         </motion.div>
       </section>
+
+      <TryDemos />
 
       {/* What I build */}
       <section className="bg-slate-900 py-20 text-white overflow-hidden relative">
