@@ -1,10 +1,9 @@
 import React from 'react';
-import { motion } from 'motion/react';
-import { ArrowRight, Star, Smartphone, Sparkles, Monitor } from 'lucide-react';
+import { Smartphone, Sparkles, Monitor } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { PROJECTS } from '../data/projects';
 import ProjectCard from '../components/ProjectCard';
-import HeroShowcase from '../components/HeroShowcase';
+import Hero from '../components/Hero';
 import TryDemos from '../components/TryDemos';
 import Skills from '../components/Skills';
 
@@ -12,70 +11,8 @@ export default function Home() {
   const featuredProjects = PROJECTS.filter(p => p.isFeatured);
 
   return (
-    <div className="flex flex-col gap-20 pb-20 mt-20">
-      {/* Hero Section */}
-      <section className="container mx-auto px-4 md:px-6 pt-10 md:pt-20">
-        <div className="flex flex-col items-center text-center max-w-4xl mx-auto gap-8">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2 px-4 py-2 bg-primary-50 text-primary-600 rounded-full font-medium text-sm border border-primary-100 dark:bg-primary-900/30 dark:border-primary-900"
-          >
-            <Star className="w-4 h-4 fill-current" />
-            <span>Full-Stack Developer</span>
-          </motion.div>
-          
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1, duration: 0.6 }}
-            className="text-5xl md:text-7xl font-display font-bold leading-[1.1] tracking-tight bg-gradient-to-br from-slate-900 via-slate-800 to-primary-600 bg-clip-text text-transparent dark:from-white dark:via-slate-200 dark:to-primary-400"
-          >
-            Hi, I'm Anil Chauhan. <br /> I build for the future.
-          </motion.h1>
-
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2, duration: 0.6 }}
-            className="text-lg md:text-xl text-slate-500 max-w-2xl leading-relaxed dark:text-slate-400"
-          >
-            I make web apps, mobile apps and AI tools. Here is what I have been working on.
-          </motion.p>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3, duration: 0.6 }}
-            className="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto"
-          >
-            <Link
-              to="/projects"
-              className="w-full sm:w-auto px-8 py-4 bg-primary-600 text-white rounded-2xl font-bold flex items-center justify-center gap-2 hover:bg-primary-700 transition-all hover:scale-[1.02] shadow-xl shadow-primary-200 dark:shadow-none"
-            >
-              Explore Projects <ArrowRight className="w-5 h-5" />
-            </Link>
-            <Link
-              to="/contact"
-              className="w-full sm:w-auto px-8 py-4 bg-white text-slate-900 border border-slate-200 rounded-2xl font-bold flex items-center justify-center gap-2 hover:bg-slate-50 transition-all dark:bg-slate-900 dark:text-white dark:border-slate-700 dark:hover:bg-slate-800"
-            >
-              Get in Touch
-            </Link>
-          </motion.div>
-        </div>
-
-        {/* Hero Visual */}
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.5, duration: 0.8 }}
-          className="mt-16 relative"
-        >
-          <div className="absolute -inset-4 bg-gradient-to-r from-primary-500/10 to-indigo-500/10 blur-3xl rounded-[3rem] -z-10" />
-          <HeroShowcase />
-        </motion.div>
-      </section>
+    <div className="flex flex-col gap-20 pb-20">
+      <Hero />
 
       <TryDemos />
 
