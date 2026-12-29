@@ -26,12 +26,12 @@ export default function CommandPalette({ open, onOpenChange }: { open: boolean; 
     const onKey = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
-        onOpenChange(!open);
+        onOpenChange(!dialogRef.current?.open);
       }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [open, onOpenChange]);
+  }, [onOpenChange]);
 
   // Runs before paint so that keys typed right after the shortcut reach the search box.
   useLayoutEffect(() => {
@@ -94,7 +94,8 @@ export default function CommandPalette({ open, onOpenChange }: { open: boolean; 
       ref={dialogRef}
       aria-label="Quick search"
       onCancel={() => onOpenChange(false)}
-      onClose={() => onOpenChange(false)}
+      // The close event arrives late: ignore it if the dialog has been opened again.
+      onClose={e => { if (!e.currentTarget.open) onOpenChange(false); }}
       onClick={e => { if (e.target === e.currentTarget) onOpenChange(false); }}
       className="m-auto mt-[12vh] w-[calc(100%-2rem)] max-w-xl rounded-3xl bg-white text-slate-900 shadow-2xl backdrop:bg-slate-950/60 dark:bg-slate-900 dark:text-white"
     >

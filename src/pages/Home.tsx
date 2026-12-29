@@ -6,6 +6,7 @@ import { PROJECTS } from '../data/projects';
 import ProjectCard from '../components/ProjectCard';
 import HeroShowcase from '../components/HeroShowcase';
 import TryDemos from '../components/TryDemos';
+import Skills from '../components/Skills';
 
 export default function Home() {
   const featuredProjects = PROJECTS.filter(p => p.isFeatured);
@@ -132,6 +133,8 @@ export default function Home() {
           ))}
         </div>
       </section>
+
+      <Skills />
 
       {/* CTA Section */}
       <section className="container mx-auto px-4 md:px-6">

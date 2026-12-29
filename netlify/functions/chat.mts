@@ -3,11 +3,12 @@ import { PROJECTS } from '../../src/data/projects';
 
 const MAX_QUESTION_LENGTH = 500;
 
-const context = PROJECTS.map(({ title, shortDescription, fullDescription, highlights, techStack }) => ({
+const context = PROJECTS.map(({ title, shortDescription, fullDescription, highlights, story, techStack }) => ({
   title,
   shortDescription,
   fullDescription,
   highlights,
+  story,
   techStack,
 }));
 
