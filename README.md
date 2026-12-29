@@ -16,7 +16,7 @@ Built with React 19, TypeScript, Vite and Tailwind CSS v4, and hosted on Netlify
 ## Add or edit a project
 
 1. Put the images in `public/projects/`.
-2. Add an entry to `src/data/projects.ts`. The first image is the cover.
+2. Add an entry to `src/data/projects.ts`. The first image is the cover. Write only what the code really does in `story`.
 3. Set `liveUrl` only for a page that opens, and `githubRepo` only for a public repository.
 
 ## Run locally

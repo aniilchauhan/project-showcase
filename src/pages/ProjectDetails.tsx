@@ -6,6 +6,7 @@ import {
 import { motion } from 'motion/react';
 import { PROJECTS } from '../data/projects';
 import Gallery from '../components/Gallery';
+import PhoneScreens from '../components/PhoneScreens';
 import { DEMOS, DemoPanel } from '../components/demos';
 import { fetchGitHubStats, type GitHubStats } from '../services/githubService';
 
@@ -109,6 +110,7 @@ export default function ProjectDetails() {
                 <p className="text-slate-600 text-lg leading-relaxed whitespace-pre-wrap dark:text-slate-300">
                   {project.fullDescription}
                 </p>
+                <p className="mt-4 text-slate-600 text-lg leading-relaxed dark:text-slate-300">{project.story.problem}</p>
               </div>
             </div>
 
@@ -123,6 +125,44 @@ export default function ProjectDetails() {
                 ))}
               </ul>
             </div>
+
+            {project.screens && (
+              <section className="min-w-0 flex flex-col gap-6">
+                <h2 className="text-3xl font-bold">Screens</h2>
+                <PhoneScreens key={project.id} screens={project.screens} title={project.title} />
+              </section>
+            )}
+
+            <section className="flex flex-col gap-6">
+              <h2 className="text-3xl font-bold">How it works</h2>
+              <ol className="flex flex-col gap-5">
+                {project.story.steps.map((step, i) => (
+                  <li key={step} className="flex gap-4 text-lg leading-relaxed text-slate-600 dark:text-slate-300">
+                    <span aria-hidden="true" className="shrink-0 w-9 h-9 rounded-full bg-primary-600 text-white text-base font-bold flex items-center justify-center">{i + 1}</span>
+                    {step}
+                  </li>
+                ))}
+              </ol>
+            </section>
+
+            <section className="flex flex-col gap-6">
+              <h2 className="text-3xl font-bold">Design decisions</h2>
+              <dl className="flex flex-col">
+                {project.story.decisions.map(d => (
+                  <div key={d.title} className="py-6 border-t border-slate-200 dark:border-slate-800">
+                    <dt className="text-xl font-bold">{d.title}</dt>
+                    <dd className="mt-2 text-lg leading-relaxed text-slate-600 dark:text-slate-300">{d.text}</dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+
+            {project.story.status && (
+              <section className="flex flex-col gap-3 p-6 rounded-2xl bg-amber-50 text-amber-950 dark:bg-amber-900/20 dark:text-amber-100">
+                <h2 className="text-xl font-bold text-inherit">Current status</h2>
+                <p className="leading-relaxed">{project.story.status}</p>
+              </section>
+            )}
 
             {/* Previous and next project */}
             <nav aria-label="More projects" className="grid grid-cols-2 gap-4 pt-10 border-t border-slate-200 dark:border-slate-800">
