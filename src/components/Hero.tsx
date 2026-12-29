@@ -1,7 +1,7 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
-import { motion } from 'motion/react';
+import { ArrowLeft, ArrowRight, Pause, Play } from 'lucide-react';
+import { motion, useInView, useReducedMotion } from 'motion/react';
 import { PROJECTS } from '../data/projects';
 
 interface Tone {
@@ -25,6 +25,7 @@ const TONES: Record<string, Tone> = {
 const DEFAULT_TONE: Tone = { bg: '#e0e7ff', accent: '#4338ca', darkBg: '#141338', darkAccent: '#a5b4fc' };
 
 const COUNT = PROJECTS.length;
+const AUTO_DELAY = 4500;
 
 /** Places from the front card, going whichever way round is shorter. */
 const placeOf = (index: number, active: number) => {
@@ -35,6 +36,23 @@ const placeOf = (index: number, active: number) => {
 export default function Hero() {
   const [active, setActive] = useState(0);
   const swiped = useRef(false);
+  const deckRef = useRef<HTMLDivElement>(null);
+  const inView = useInView(deckRef, { amount: 0.4 });
+  // null until the visitor presses play or pause.
+  const [choice, setChoice] = useState<boolean | null>(null);
+  const reduceMotion = useReducedMotion();
+  const playing = choice ?? !reduceMotion;
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const moving = playing && inView && !hovered && !focused;
+
+  // Restarts whenever the front card changes, so a manual move gets its full time too.
+  useEffect(() => {
+    if (!moving) return;
+    const timer = setTimeout(() => setActive(i => (i + 1) % COUNT), AUTO_DELAY);
+    return () => clearTimeout(timer);
+  }, [moving, active]);
+
   const project = PROJECTS[active];
   const tone = TONES[project.id] ?? DEFAULT_TONE;
   const step = (by: number) => setActive(i => (i + by + COUNT) % COUNT);
@@ -75,12 +93,18 @@ export default function Hero() {
         role="group"
         aria-roledescription="carousel"
         aria-label="My projects"
+        // Keyboard users get time to read. Mouse clicks do not count as focus here.
+        onFocus={e => setFocused(e.target.matches(':focus-visible') && !e.target.hasAttribute('data-autoplay'))}
+        onBlur={() => setFocused(false)}
         onKeyDown={e => {
           if (e.key === 'ArrowRight') step(1);
           if (e.key === 'ArrowLeft') step(-1);
         }}
       >
         <motion.div
+          ref={deckRef}
+          onPointerEnter={e => { if (e.pointerType === 'mouse') setHovered(true); }}
+          onPointerLeave={() => setHovered(false)}
           onPointerDown={() => { swiped.current = false; }}
           onPanStart={() => { swiped.current = true; }}
           onPanEnd={(_, info) => {
@@ -136,10 +160,21 @@ export default function Hero() {
           <button type="button" aria-label="Previous project" onClick={() => step(-1)} className={arrowClass}>
             <ArrowLeft className="w-5 h-5" />
           </button>
-          <div aria-live="polite" className="min-h-36 sm:min-h-22 flex-1 max-w-lg text-center">
-            <Link to={`/projects/${project.id}`} className="text-xl md:text-2xl font-display font-bold hover:underline underline-offset-4">
-              {project.title}
-            </Link>
+          <div aria-live={moving ? 'off' : 'polite'} className="min-h-36 sm:min-h-22 flex-1 max-w-lg text-center">
+            <div className="flex items-center justify-center gap-2">
+              <Link to={`/projects/${project.id}`} className="text-xl md:text-2xl font-display font-bold hover:underline underline-offset-4">
+                {project.title}
+              </Link>
+              <button
+                type="button"
+                data-autoplay
+                aria-label={playing ? 'Pause slideshow' : 'Play slideshow'}
+                onClick={() => setChoice(!playing)}
+                className="p-2 rounded-full hover:bg-slate-950/10 transition-colors dark:hover:bg-white/15"
+              >
+                {playing ? <Pause className="w-4 h-4 fill-current" /> : <Play className="w-4 h-4 fill-current" />}
+              </button>
+            </div>
             <p className="mt-1 text-slate-800 dark:text-slate-200">{project.shortDescription}</p>
           </div>
           <button type="button" aria-label="Next project" onClick={() => step(1)} className={arrowClass}>
