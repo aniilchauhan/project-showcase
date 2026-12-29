@@ -1,6 +1,6 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Folder, Home, Moon, Rocket, Search, Send, type LucideIcon } from 'lucide-react';
+import { Folder, Home, Moon, Rocket, Search, Send, type LucideIcon, User } from 'lucide-react';
 import { PROJECTS } from '../data/projects';
 import { useTheme } from '../hooks/useTheme';
 import { cn } from '../lib/utils';
@@ -57,6 +57,7 @@ export default function CommandPalette({ open, onOpenChange }: { open: boolean; 
     })),
     { id: 'home', label: 'Home', hint: 'Page', keywords: 'start', icon: Home, run: () => navigate('/') },
     { id: 'projects', label: 'All projects', hint: 'Page', keywords: 'work list', icon: Rocket, run: () => navigate('/projects') },
+    { id: 'about', label: 'About me', hint: 'Page', keywords: 'experience anil', icon: User, run: () => navigate('/#about') },
     { id: 'contact', label: 'Contact', hint: 'Page', keywords: 'message email hire', icon: Send, run: () => navigate('/contact') },
     { id: 'theme', label: 'Switch theme', hint: 'Action', keywords: 'dark light mode', icon: Moon, run: toggleTheme },
   ];

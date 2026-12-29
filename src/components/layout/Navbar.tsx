@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, Code2, Rocket, Send, Moon, Sun, Search } from 'lucide-react';
+import { Menu, X, Code2, User, Rocket, Send, Moon, Sun, Search } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { cn } from '../../lib/utils';
 import { useTheme } from '../../hooks/useTheme';
@@ -20,6 +20,7 @@ export default function Navbar({ onSearch }: { onSearch: () => void }) {
   }, []);
 
   const navLinks = [
+    { name: 'About', href: '/#about', icon: User },
     { name: 'Projects', href: '/projects', icon: Rocket },
     { name: 'Contact', href: '/contact', icon: Send },
   ];

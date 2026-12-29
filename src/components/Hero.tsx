@@ -25,7 +25,7 @@ const TONES: Record<string, Tone> = {
 const DEFAULT_TONE: Tone = { bg: '#e0e7ff', accent: '#4338ca', darkBg: '#141338', darkAccent: '#a5b4fc' };
 
 const COUNT = PROJECTS.length;
-const AUTO_DELAY = 4500;
+const AUTO_DELAY = 2500;
 
 /** Places from the front card, going whichever way round is shorter. */
 const placeOf = (index: number, active: number) => {
@@ -76,7 +76,7 @@ export default function Hero() {
         </h1>
         <div className="flex flex-col gap-5 lg:w-72 lg:pb-2">
           <p className="text-lg leading-snug text-slate-800 dark:text-slate-200">
-            Full-stack developer making web apps, mobile apps and AI tools.
+            Full-stack developer with 6 years of experience in web apps, mobile apps and AI tools.
           </p>
           <div className="flex gap-3">
             <Link to="/projects" className="px-5 py-3 rounded-full bg-slate-950 text-white font-semibold hover:bg-slate-800 transition-colors dark:bg-white dark:text-slate-950 dark:hover:bg-slate-200">
