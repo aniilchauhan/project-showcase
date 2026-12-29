@@ -1,34 +1,34 @@
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
-import { Mail, Phone, MapPin, Send, MessageSquare, CheckCircle2, ArrowRight, Loader2 } from 'lucide-react';
-import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
-import { db, handleFirestoreError } from '../lib/firebase';
+import { Github, Send, CheckCircle2, Loader2 } from 'lucide-react';
+
+const EMPTY_FORM = { name: '', email: '', interest: 'Mobile app', message: '' };
 
 export default function Contact() {
-  const [submitted, setSubmitted] = React.useState(false);
+  const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    interest: 'Mobile App Development',
-    message: ''
-  });
+  const [formData, setFormData] = useState(EMPTY_FORM);
+  const [botField, setBotField] = useState('');
+  const [error, setError] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
     
+    setError(false);
     try {
-      const leadData = {
-        ...formData,
-        createdAt: serverTimestamp()
-      };
-
-      await addDoc(collection(db, 'leads'), leadData);
+      // Handled by Netlify Forms. The matching static form is in index.html.
+      const res = await fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams({ 'form-name': 'contact', 'bot-field': botField, ...formData }).toString(),
+      });
+      if (!res.ok) throw new Error(`Form responded with ${res.status}`);
       setSubmitted(true);
-    } catch (error) {
-      console.error('Failed to submit lead:', error);
-      handleFirestoreError(error, 'create', 'leads');
+      setFormData(EMPTY_FORM);
+    } catch (err) {
+      console.error('Failed to send message:', err);
+      setError(true);
     } finally {
       setLoading(false);
     }
@@ -40,14 +40,14 @@ export default function Contact() {
         <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
-          className="max-w-md w-full bg-white rounded-[3rem] p-10 text-center shadow-2xl shadow-slate-200 border border-slate-100 flex flex-col items-center gap-6"
+          className="max-w-md w-full bg-white rounded-[3rem] p-10 text-center shadow-2xl shadow-slate-200 dark:shadow-none border border-slate-100 flex flex-col items-center gap-6 dark:bg-slate-900 dark:border-slate-800"
         >
           <div className="w-20 h-20 bg-green-100 text-green-600 rounded-full flex items-center justify-center">
             <CheckCircle2 className="w-10 h-10" />
           </div>
-          <h2 className="text-3xl font-bold text-slate-900 leading-tight">Message Received</h2>
-          <p className="text-slate-500 leading-relaxed">
-            Thank you for reaching out! Our team will review your message and get back to you within 24-48 business hours.
+          <h2 className="text-3xl font-bold text-slate-900 leading-tight dark:text-white">Message sent</h2>
+          <p className="text-slate-500 leading-relaxed dark:text-slate-400">
+            Thank you for reaching out. I’ll reply by email.
           </p>
           <button
             onClick={() => setSubmitted(false)}
@@ -66,103 +66,100 @@ export default function Contact() {
         {/* Info Column */}
         <div className="flex-1 flex flex-col gap-10">
           <div className="flex flex-col gap-6">
-            <h1 className="text-5xl font-bold tracking-tight">Let's build something collective.</h1>
-            <p className="text-slate-500 text-lg leading-relaxed max-w-md">
-              Whether you have a specific project in mind or just want to explore possibilities, we're here to help you scale.
+            <h1 className="text-5xl font-bold tracking-tight">Let’s talk</h1>
+            <p className="text-slate-500 text-lg leading-relaxed max-w-md dark:text-slate-400">
+              Have a project, a job or a question? Send me a message.
             </p>
           </div>
 
-          <div className="flex flex-col gap-6">
-            {[
-              { icon: Mail, label: 'Email', value: 'hello@devshowcase.app' },
-              { icon: Phone, label: 'Phone', value: '+1 (555) 000-0000' },
-              { icon: MapPin, label: 'Office', value: 'Silicon Valley, CA' },
-            ].map((item, i) => (
-              <div key={i} className="flex items-center gap-6 group">
-                <div className="w-12 h-12 bg-white border border-slate-200 rounded-xl flex items-center justify-center text-slate-400 group-hover:bg-primary-50 group-hover:text-primary-600 transition-all">
-                  <item.icon className="w-5 h-5" />
-                </div>
-                <div>
-                  <p className="text-xs font-bold text-slate-400 uppercase tracking-widest">{item.label}</p>
-                  <p className="text-slate-900 font-semibold">{item.value}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-auto bg-slate-900 p-8 rounded-[2rem] text-white flex flex-col gap-4 relative overflow-hidden">
-            <MessageSquare className="absolute -bottom-4 -right-4 w-32 h-32 text-white/5" />
-            <h4 className="text-xl font-bold">Need a quick consultation?</h4>
-            <p className="text-slate-400 text-sm leading-relaxed">
-              Book a 15-minute discovery call with our solutions architect.
-            </p>
-            <button className="flex items-center gap-2 text-primary-400 font-bold hover:gap-4 transition-all">
-              Book Now <ArrowRight className="w-5 h-5" />
-            </button>
-          </div>
+          <a
+            href="https://github.com/aniilchauhan"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-fit flex items-center gap-3 font-semibold text-slate-600 hover:text-primary-600 dark:text-slate-300"
+          >
+            <Github className="w-5 h-5" /> github.com/aniilchauhan
+          </a>
         </div>
 
         {/* Form Column */}
         <div className="flex-[1.2]">
-          <form onSubmit={handleSubmit} className="bg-white rounded-[3rem] p-8 md:p-12 shadow-2xl shadow-slate-200 border border-slate-100 flex flex-col gap-6">
+          <form onSubmit={handleSubmit} className="bg-white rounded-[3rem] p-8 md:p-12 shadow-2xl shadow-slate-200 dark:shadow-none border border-slate-100 flex flex-col gap-6 dark:bg-slate-900 dark:border-slate-800">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="flex flex-col gap-2">
-                <label className="text-sm font-bold text-slate-700 ml-1">Full Name</label>
+                <label htmlFor="name" className="text-sm font-bold text-slate-700 ml-1 dark:text-slate-200">Full Name</label>
                 <input
                   required
                   type="text"
+                  id="name"
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   placeholder="John Doe"
-                  className="w-full px-5 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition-all"
+                  className="w-full px-5 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition-all dark:bg-slate-800 dark:border-slate-700"
                 />
               </div>
               <div className="flex flex-col gap-2">
-                <label className="text-sm font-bold text-slate-700 ml-1">Email Address</label>
+                <label htmlFor="email" className="text-sm font-bold text-slate-700 ml-1 dark:text-slate-200">Email Address</label>
                 <input
                   required
                   type="email"
+                  id="email"
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                   placeholder="john@example.com"
-                  className="w-full px-5 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition-all"
+                  className="w-full px-5 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition-all dark:bg-slate-800 dark:border-slate-700"
                 />
               </div>
             </div>
 
             <div className="flex flex-col gap-2">
-              <label className="text-sm font-bold text-slate-700 ml-1">Project Interest</label>
+              <label htmlFor="interest" className="text-sm font-bold text-slate-700 ml-1 dark:text-slate-200">Topic</label>
               <select 
-                value={formData.interest}
+                id="interest"
+                  value={formData.interest}
                 onChange={(e) => setFormData({ ...formData, interest: e.target.value })}
-                className="w-full px-5 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition-all appearance-none cursor-pointer"
+                className="w-full px-5 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition-all appearance-none cursor-pointer dark:bg-slate-800 dark:border-slate-700"
               >
-                <option>Mobile App Development</option>
-                <option>Web Platform / SaaS</option>
-                <option>AI / Machine Learning</option>
-                <option>Technical Consulting</option>
+                <option>Mobile app</option>
+                <option>Web app</option>
+                <option>AI tool</option>
+                <option>Job opportunity</option>
                 <option>Other</option>
               </select>
             </div>
 
             <div className="flex flex-col gap-2">
-              <label className="text-sm font-bold text-slate-700 ml-1">Message</label>
+              <label htmlFor="message" className="text-sm font-bold text-slate-700 ml-1 dark:text-slate-200">Message</label>
               <textarea
                 required
                 rows={5}
-                value={formData.message}
+                id="message"
+                  value={formData.message}
                 onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                placeholder="Tell us about your project or inquiry..."
-                className="w-full px-5 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition-all resize-none"
+                placeholder="What would you like to talk about?"
+                className="w-full px-5 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition-all resize-none dark:bg-slate-800 dark:border-slate-700"
               />
             </div>
 
+            <input
+              className="hidden"
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              value={botField}
+              onChange={(e) => setBotField(e.target.value)}
+            />
+            {error && (
+              <p role="alert" className="text-sm font-medium text-red-600 dark:text-red-400">
+                Your message was not sent. Please try again.
+              </p>
+            )}
             <button
               type="submit"
               disabled={loading}
-              className="mt-4 w-full py-5 bg-primary-600 text-white rounded-2xl font-bold text-lg flex items-center justify-center gap-3 hover:bg-primary-700 shadow-xl shadow-primary-200 active:scale-[0.99] transition-all disabled:opacity-70"
+              className="mt-4 w-full py-5 bg-primary-600 text-white rounded-2xl font-bold text-lg flex items-center justify-center gap-3 hover:bg-primary-700 shadow-xl shadow-primary-200 active:scale-[0.99] transition-all disabled:opacity-70 dark:shadow-none"
             >
-              {loading ? <Loader2 className="w-6 h-6 animate-spin" /> : <>Send Message <Send className="w-5 h-5" /></>}
+              {loading ? <Loader2 className="w-6 h-6 animate-spin" /> : <>Send message <Send className="w-5 h-5" /></>}
             </button>
           </form>
         </div>

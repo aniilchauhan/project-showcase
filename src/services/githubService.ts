@@ -1,4 +1,9 @@
-export async function fetchGitHubStats(repoPath: string) {
+export interface GitHubStats {
+  stars: number;
+  forks: number;
+}
+
+export async function fetchGitHubStats(repoPath: string): Promise<GitHubStats | null> {
   try {
     // repoPath should be like "owner/repo"
     const response = await fetch(`https://api.github.com/repos/${repoPath}`);
@@ -8,8 +13,6 @@ export async function fetchGitHubStats(repoPath: string) {
     return {
       stars: data.stargazers_count,
       forks: data.forks_count,
-      language: data.language,
-      lastUpdated: data.updated_at
     };
   } catch (error) {
     console.error("GitHub Fetch Error:", error);

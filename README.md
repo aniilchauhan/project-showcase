@@ -1,52 +1,41 @@
-# DevShowcase
+# Anil Chauhan: Projects
 
-A personal portfolio and project showcase with an AI assistant, a CMS-style admin dashboard, and live GitHub stats for each project.
+A portfolio website showing my web apps, mobile apps and AI tools.
 
-Built with React 19, TypeScript, Vite, Tailwind CSS v4, Firebase and the Gemini API.
+Built with React 19, TypeScript, Vite and Tailwind CSS v4, and hosted on Netlify.
 
 ## Features
 
-- **Project gallery** with category filters (Mobile, Web, AI, SaaS, E-commerce) and detail pages with galleries, tech stack and links
-- **"Ask Anil" AI chatbot** that answers visitor questions about my background and projects, powered by Gemini
-- **Admin dashboard** (Firebase Auth) to add, edit and feature projects, with AI-generated short and full descriptions
-- **Live GitHub stats** (stars, forks, language, last update) pulled from the GitHub API per project
-- **Dark / light theme**, smooth animations (Motion), and analytics charts (Recharts)
-- **Locked-down Firestore rules**: deny-by-default, admin-only writes
+- Project pages with screenshots, highlights and tech stack
+- Search and category filters
+- Contact form handled by Netlify Forms
+- Optional AI chat about the projects, using Gemini through a Netlify Function so the key stays on the server
+- Dark and light themes
 
-## Tech stack
+## Add or edit a project
 
-| Area | Tools |
-| --- | --- |
-| UI | React 19, TypeScript, Tailwind CSS v4, Motion, Lucide icons |
-| Routing | React Router v7 |
-| Backend | Express (dev server), Firebase Auth + Firestore |
-| AI | Google Gemini (`@google/genai`) |
-| Build | Vite 6, tsx |
-
-## Project structure
-
-```
-src/
-  pages/        Home, Projects, ProjectDetails, Contact, Login, AdminDashboard
-  components/   Navbar, Footer, ProjectCard, Chatbot, admin/ProjectModal
-  hooks/        useAuth, useProjects, useTheme
-  services/     aiService (Gemini), githubService (GitHub API)
-  lib/          firebase, tracking, utils
-server.ts       Express + Vite dev server
-firestore.rules Firestore security rules
-```
+1. Put the images in `public/projects/`.
+2. Add an entry to `src/data/projects.ts`. The first image is the cover.
+3. Set `liveUrl` only for a page that opens, and `githubRepo` only for a public repository.
 
 ## Run locally
 
-**Prerequisites:** Node.js 20+
+Requires Node.js 20 or newer.
 
 ```bash
 npm install
-cp .env.example .env.local   # then add your GEMINI_API_KEY
 npm run dev
 ```
 
-Other scripts: `npm run build`, `npm run preview`, `npm run lint` (type-check).
+Other commands: `npm run build`, `npm run preview` and `npm run lint` (type-check).
+
+The contact form and AI chat need Netlify, so they do not work with `npm run dev`.
+
+## Deploy to Netlify
+
+1. In Netlify, choose **Add new project > Import an existing project** and select this repository. The build settings come from `netlify.toml`.
+2. In the project's **Forms** page, enable form detection, then deploy again.
+3. Optional: add `GEMINI_API_KEY` under **Environment variables** and deploy again to turn on the AI chat. Without it, the chat button is hidden.
 
 ## License
 

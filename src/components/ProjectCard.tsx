@@ -1,9 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Code2 } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { motion } from 'motion/react';
 import { Project } from '../types';
-import { trackProjectClick } from '../lib/tracking';
 
 interface ProjectCardProps {
   project: Project;
@@ -19,15 +18,14 @@ export default function ProjectCard({ project }: ProjectCardProps) {
     >
       <Link 
         to={`/projects/${project.id}`}
-        onClick={() => trackProjectClick(project.id)}
-        className="block bg-white dark:bg-slate-900 rounded-[2.5rem] overflow-hidden border border-slate-100 dark:border-slate-800 shadow-xl shadow-slate-200/40 dark:shadow-none hover:shadow-2xl hover:shadow-primary-100 transition-all duration-500"
+        className="block bg-white dark:bg-slate-900 rounded-[2.5rem] overflow-hidden border border-slate-100 dark:border-slate-800 shadow-xl shadow-slate-200/40 dark:shadow-none hover:shadow-2xl hover:shadow-primary-100 dark:hover:shadow-none transition-all duration-500"
       >
         <div className="relative aspect-[16/10] overflow-hidden">
           <img 
-            src={project.thumbnail} 
+            src={project.images[0]}
             alt={project.title}
-            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-            referrerPolicy="no-referrer"
+            className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-110"
+            loading="lazy"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-8">
             <span className="text-white font-bold flex items-center gap-2">

@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Code2, Github, Twitter, Linkedin, Mail } from 'lucide-react';
+import { Code2, Github } from 'lucide-react';
+import { CATEGORIES } from '../../data/projects';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -20,71 +21,42 @@ export default function Footer() {
               </span>
             </Link>
             <p className="text-slate-500 dark:text-slate-400 max-w-sm leading-relaxed">
-              Software Engineer & Designer creating premium web experiences. From modern SaaS platforms to AI experimentations, explore the professional showcase of Anil Chauhan.
+              I build web apps, mobile apps and AI tools.
             </p>
-            <div className="flex items-center gap-4">
-              {[Github, Twitter, Linkedin, Mail].map((Icon, i) => (
-                <a
-                  key={i}
-                  href="#"
-                  className="p-2 text-slate-400 hover:text-primary-600 hover:bg-primary-50 dark:hover:bg-primary-900/30 rounded-lg transition-all"
-                >
-                  <Icon className="w-5 h-5" />
-                </a>
+            <a
+              href="https://github.com/aniilchauhan"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub"
+              className="w-fit p-2 text-slate-400 hover:text-primary-600 hover:bg-primary-50 dark:hover:bg-primary-900/30 rounded-lg transition-all"
+            >
+              <Github className="w-5 h-5" />
+            </a>
+          </div>
+
+          <div>
+            <h4 className="text-slate-900 dark:text-white font-bold mb-6">Projects</h4>
+            <ul className="flex flex-col gap-4">
+              <li>
+                <Link to="/projects" className="text-slate-500 dark:text-slate-400 hover:text-primary-600 transition-colors">All projects</Link>
+              </li>
+              {CATEGORIES.map(category => (
+                <li key={category}>
+                  <Link to={`/projects?category=${encodeURIComponent(category)}`} className="text-slate-500 dark:text-slate-400 hover:text-primary-600 transition-colors">{category}</Link>
+                </li>
               ))}
-            </div>
-          </div>
-
-          {/* Quick Links */}
-          <div>
-            <h4 className="text-slate-900 dark:text-white font-bold mb-6">Discovery</h4>
-            <ul className="flex flex-col gap-4">
-              <li>
-                <Link to="/projects" className="text-slate-500 dark:text-slate-400 hover:text-primary-600 transition-colors">Browse Projects</Link>
-              </li>
-              <li>
-                <Link to="/projects?category=AI" className="text-slate-500 dark:text-slate-400 hover:text-primary-600 transition-colors">AI Experiments</Link>
-              </li>
-              <li>
-                <Link to="/projects?category=SaaS" className="text-slate-500 dark:text-slate-400 hover:text-primary-600 transition-colors">SaaS Products</Link>
-              </li>
-              <li>
-                <Link to="/projects?category=Website" className="text-slate-500 dark:text-slate-400 hover:text-primary-600 transition-colors">Marketing Sites</Link>
-              </li>
             </ul>
           </div>
 
-          {/* Platform */}
           <div>
-            <h4 className="text-slate-900 dark:text-white font-bold mb-6">Platform</h4>
-            <ul className="flex flex-col gap-4">
-              <li>
-                <Link to="/admin" className="text-slate-500 dark:text-slate-400 hover:text-primary-600 transition-colors">Admin Access</Link>
-              </li>
-              <li>
-                <Link to="/contact" className="text-slate-500 dark:text-slate-400 hover:text-primary-600 transition-colors">Contact Support</Link>
-              </li>
-              <li>
-                <a href="#" className="text-slate-500 dark:text-slate-400 hover:text-primary-600 transition-colors">Terms of Service</a>
-              </li>
-              <li>
-                <a href="#" className="text-slate-500 dark:text-slate-400 hover:text-primary-600 transition-colors">Privacy Policy</a>
-              </li>
-            </ul>
+            <h4 className="text-slate-900 dark:text-white font-bold mb-6">Contact</h4>
+            <Link to="/contact" className="text-slate-500 dark:text-slate-400 hover:text-primary-600 transition-colors">Send a message</Link>
           </div>
         </div>
 
-        <div className="mt-16 pt-8 border-t border-slate-100 dark:border-slate-800 flex flex-col md:flex-row justify-between items-center gap-6">
-          <p className="text-slate-400 text-sm italic">
-            © {currentYear} Personal Portfolio. Built for Anil Chauhan.
-          </p>
-          <div className="flex items-center gap-8">
-            <span className="flex items-center gap-2 text-sm text-slate-400">
-              <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
-              Platform Status: Operational
-            </span>
-          </div>
-        </div>
+        <p className="mt-16 pt-8 border-t border-slate-100 dark:border-slate-800 text-slate-400 text-sm">
+          © {currentYear} Anil Chauhan
+        </p>
       </div>
     </footer>
   );
