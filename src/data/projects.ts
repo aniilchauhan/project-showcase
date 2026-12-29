@@ -269,6 +269,11 @@ export const PROJECTS: Project[] = [
       status: 'Work in progress. End-to-end encryption is planned: the screens and structure exist, but messages are not encrypted yet. The app also needs its own chat server to run.',
     },
     images: ['/projects/chat-1.webp'],
+    screens: [
+      { src: '/projects/chat-screen-1.webp', caption: 'Log in or create an account' },
+      { src: '/projects/chat-screen-2.webp', caption: 'Private and group chats' },
+      { src: '/projects/chat-screen-3.webp', caption: 'Replies and reactions' },
+    ],
     githubRepo: 'aniilchauhan/expo-chat-app',
     category: 'Mobile App',
     tags: ['Messaging', 'Groups', 'Calls'],

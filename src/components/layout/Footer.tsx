@@ -1,63 +1,70 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
-import { Code2, Github } from 'lucide-react';
-import { CATEGORIES } from '../../data/projects';
+import { Link, useLocation } from 'react-router-dom';
+import { ArrowUp, ArrowUpRight } from 'lucide-react';
+import { useReducedMotion } from 'motion/react';
+import { PROJECTS } from '../../data/projects';
+
+const linkClass = 'inline-block py-1.5 hover:underline underline-offset-4';
 
 export default function Footer() {
-  const currentYear = new Date().getFullYear();
+  const { pathname } = useLocation();
+  const reduceMotion = useReducedMotion();
 
   return (
-    <footer className="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-12 md:py-20 transition-colors">
-      <div className="container mx-auto px-4 md:px-6">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-12">
-          {/* Brand Info */}
-          <div className="md:col-span-2 flex flex-col gap-6">
-            <Link to="/" className="flex items-center gap-2 group w-fit">
-              <div className="p-2 bg-primary-600 rounded-xl group-hover:rotate-12 transition-transform duration-300">
-                <Code2 className="w-6 h-6 text-white" />
-              </div>
-              <span className="text-2xl font-display font-bold tracking-tight text-slate-900 dark:text-white">
-                Anil Chauhan
-              </span>
+    <footer className="bg-primary-600 text-white overflow-hidden dark:bg-primary-900">
+      <div className="container mx-auto px-4 md:px-6 pt-16 md:pt-24">
+        {pathname !== '/contact' && (
+          <div className="pb-14 md:pb-20 flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+            <h2 className="text-white text-5xl md:text-7xl font-bold leading-none tracking-[-0.03em] text-balance max-w-3xl">
+              Have something in mind?
+            </h2>
+            <Link to="/contact" className="shrink-0 w-fit px-8 py-5 rounded-full bg-white text-primary-700 text-lg font-bold hover:bg-amber-300 hover:text-slate-950 transition-colors">
+              Send me a message
             </Link>
-            <p className="text-slate-500 dark:text-slate-400 max-w-sm leading-relaxed">
-              I build web apps, mobile apps and AI tools.
-            </p>
-            <a
-              href="https://github.com/aniilchauhan"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="GitHub"
-              className="w-fit p-2 text-slate-400 hover:text-primary-600 hover:bg-primary-50 dark:hover:bg-primary-900/30 rounded-lg transition-all"
-            >
-              <Github className="w-5 h-5" />
-            </a>
           </div>
+        )}
 
-          <div>
-            <h4 className="text-slate-900 dark:text-white font-bold mb-6">Projects</h4>
-            <ul className="flex flex-col gap-4">
-              <li>
-                <Link to="/projects" className="text-slate-500 dark:text-slate-400 hover:text-primary-600 transition-colors">All projects</Link>
-              </li>
-              {CATEGORIES.map(category => (
-                <li key={category}>
-                  <Link to={`/projects?category=${encodeURIComponent(category)}`} className="text-slate-500 dark:text-slate-400 hover:text-primary-600 transition-colors">{category}</Link>
-                </li>
+        <div className="grid grid-cols-2 lg:grid-cols-[2fr_1fr_1fr] gap-10 border-t border-white/30 pt-10">
+          <nav aria-label="Projects" className="col-span-2 lg:col-span-1">
+            <h3 className="text-white mb-3 font-bold">Projects</h3>
+            <ul className="grid grid-cols-2 gap-x-6 max-w-md">
+              {PROJECTS.map(p => (
+                <li key={p.id}><Link to={`/projects/${p.id}`} className={linkClass}>{p.title}</Link></li>
               ))}
             </ul>
-          </div>
-
+          </nav>
+          <nav aria-label="Pages">
+            <h3 className="text-white mb-3 font-bold">Pages</h3>
+            <ul>
+              <li><Link to="/" className={linkClass}>Home</Link></li>
+              <li><Link to="/#about" className={linkClass}>About me</Link></li>
+              <li><Link to="/projects" className={linkClass}>All projects</Link></li>
+              <li><Link to="/contact" className={linkClass}>Contact</Link></li>
+            </ul>
+          </nav>
           <div>
-            <h4 className="text-slate-900 dark:text-white font-bold mb-6">Contact</h4>
-            <Link to="/contact" className="text-slate-500 dark:text-slate-400 hover:text-primary-600 transition-colors">Send a message</Link>
+            <h3 className="text-white mb-3 font-bold">Elsewhere</h3>
+            <a href="https://github.com/aniilchauhan" target="_blank" rel="noopener noreferrer" className={`${linkClass} !inline-flex items-center gap-1`}>
+              GitHub <ArrowUpRight className="w-4 h-4" />
+            </a>
           </div>
         </div>
 
-        <p className="mt-16 pt-8 border-t border-slate-100 dark:border-slate-800 text-slate-400 text-sm">
-          © {currentYear} Anil Chauhan
-        </p>
+        <div className="mt-12 flex items-center justify-between gap-4">
+          <p>© {new Date().getFullYear()} Anil Chauhan</p>
+          <button
+            type="button"
+            onClick={() => window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' })}
+            className="flex items-center gap-2 py-2 font-semibold hover:underline underline-offset-4"
+          >
+            Back to top <ArrowUp className="w-4 h-4" />
+          </button>
+        </div>
       </div>
+
+      <p aria-hidden="true" className="mt-6 -mb-[0.2em] text-center whitespace-nowrap font-display font-bold leading-none tracking-[-0.05em] text-[14.5vw] text-white/15 select-none">
+        Anil Chauhan
+      </p>
     </footer>
   );
 }

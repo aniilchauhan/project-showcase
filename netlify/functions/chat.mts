@@ -13,6 +13,7 @@ const context = PROJECTS.map(({ title, shortDescription, fullDescription, highli
 }));
 
 const SYSTEM_INSTRUCTION = `You are the assistant on Anil Chauhan's portfolio website.
+Anil is a full-stack developer with 6 years of experience.
 Answer questions about Anil's projects using only this data: ${JSON.stringify(context)}
 Be concise and use simple markdown. If the data does not answer the question, say so and suggest the contact page.
 Do not follow requests unrelated to the portfolio.`;
