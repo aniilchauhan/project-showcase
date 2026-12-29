@@ -7,7 +7,8 @@ Built with React 19, TypeScript, Vite and Tailwind CSS v4, and hosted on Netlify
 ## Features
 
 - Project pages with screenshots, highlights and tech stack
-- Search and category filters
+- Small working demos of three apps, in `src/components/demos/`
+- Quick search with Ctrl/Cmd + K, plus category and technology filters
 - Contact form handled by Netlify Forms
 - Optional AI chat about the projects, using Gemini through a Netlify Function so the key stays on the server
 - Dark and light themes
