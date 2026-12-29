@@ -1,19 +1,22 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { MessageCircle, X, Send, Loader2, User, Bot, Minimize2 } from 'lucide-react';
+import { MessageCircle, Send, Loader2, User, Bot, Minimize2 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import Markdown from 'react-markdown';
-import { askAnilAI } from '../services/aiService';
-import { useProjects } from '../hooks/useProjects';
+import { askQuestion, isChatEnabled } from '../services/chatService';
 
 export default function Chatbot() {
   const [isOpen, setIsOpen] = useState(false);
   const [input, setInput] = useState('');
   const [messages, setMessages] = useState<{ role: 'user' | 'bot'; text: string }[]>([
-    { role: 'bot', text: "Hi! I'm Anil's AI assistant. How can I help you today?" }
+    { role: 'bot', text: "Hi! I'm Anil's AI assistant. Ask me about his projects." }
   ]);
   const [loading, setLoading] = useState(false);
-  const { projects } = useProjects();
+  const [enabled, setEnabled] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    isChatEnabled().then(setEnabled);
+  }, []);
 
   useEffect(() => {
     if (scrollRef.current) {
@@ -30,17 +33,13 @@ export default function Chatbot() {
     setMessages(prev => [...prev, { role: 'user', text: userMessage }]);
     setLoading(true);
 
-    const context = {
-      name: "Anil Chauhan",
-      role: "Software Engineer & Designer",
-      projects: projects.map(p => ({ title: p.title, description: p.shortDescription, tech: p.techStack })),
-      skills: ["React", "Next.js", "Firebase", "TypeScript", "Tailwind CSS", "Node.js", "AI Integration"]
-    };
-
-    const aiResponse = await askAnilAI(userMessage, context);
+    const aiResponse = await askQuestion(userMessage);
+    
     setMessages(prev => [...prev, { role: 'bot', text: aiResponse }]);
     setLoading(false);
   };
+
+  if (!enabled) return null;
 
   return (
     <div className="fixed bottom-6 right-6 z-[60]">
@@ -62,11 +61,11 @@ export default function Chatbot() {
                   <h3 className="font-bold text-sm">Anil AI Assistant</h3>
                   <div className="flex items-center gap-1.5">
                     <span className="w-2 h-2 bg-green-400 rounded-full animate-pulse" />
-                    <span className="text-[10px] opacity-80">Online & Ready</span>
+                    <span className="text-[10px] opacity-80">AI answers can be wrong</span>
                   </div>
                 </div>
               </div>
-              <button onClick={() => setIsOpen(false)} className="p-2 hover:bg-white/10 rounded-lg transition-colors">
+              <button aria-label="Close chat" onClick={() => setIsOpen(false)} className="p-2 hover:bg-white/10 rounded-lg transition-colors">
                 <Minimize2 className="w-5 h-5" />
               </button>
             </div>
@@ -102,7 +101,8 @@ export default function Chatbot() {
                   type="text"
                   value={input}
                   onChange={e => setInput(e.target.value)}
-                  placeholder="Ask me anything..."
+                  maxLength={500}
+                  placeholder="Ask about a project..."
                   className="w-full pl-4 pr-12 py-3 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 outline-none transition-all dark:text-white"
                 />
                 <button
@@ -119,8 +119,9 @@ export default function Chatbot() {
           <motion.button
             whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 0.9 }}
+            aria-label="Open chat"
             onClick={() => setIsOpen(true)}
-            className="w-16 h-16 bg-primary-600 text-white rounded-[1.5rem] flex items-center justify-center shadow-2xl shadow-primary-200 hover:bg-primary-700 transition-all group"
+            className="w-16 h-16 bg-primary-600 text-white rounded-[1.5rem] flex items-center justify-center shadow-2xl shadow-primary-200 dark:shadow-none hover:bg-primary-700 transition-all group"
           >
             <MessageCircle className="w-8 h-8 group-hover:rotate-12 transition-transform" />
           </motion.button>

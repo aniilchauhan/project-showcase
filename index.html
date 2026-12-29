@@ -3,11 +3,23 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>My Google AI Studio App</title>
+    <title>Anil Chauhan | Projects</title>
+    <meta name="description" content="Web, mobile and AI projects built by Anil Chauhan." />
+    <meta property="og:title" content="Anil Chauhan | Projects" />
+    <meta property="og:description" content="Web, mobile and AI projects built by Anil Chauhan." />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>
   <body>
+    <!-- Netlify finds forms by reading this file, so the fields here must match src/pages/Contact.tsx. -->
+    <form name="contact" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input name="bot-field" />
+      <input name="name" />
+      <input type="email" name="email" />
+      <input name="interest" />
+      <textarea name="message"></textarea>
+    </form>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
-
