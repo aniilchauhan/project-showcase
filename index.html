@@ -2,12 +2,19 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <!-- The build fills in the part between page:start and page:end for each page. See plugins/pages.ts. -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Anil Chauhan | Projects</title>
-    <meta name="description" content="Anil Chauhan is a full-stack developer with 6 years of experience. Explore web, mobile and AI projects." />
-    <meta property="og:title" content="Anil Chauhan | Projects" />
-    <meta property="og:description" content="Anil Chauhan is a full-stack developer with 6 years of experience. Explore web, mobile and AI projects." />
-    <meta property="og:type" content="website" />
+    <!-- page:start -->
+    <title>Anil Chauhan | Full-stack developer</title>
+    <!-- page:end -->
+    <script>
+      // Set the theme before the first paint, so dark mode does not flash light. Same rule as src/hooks/useTheme.tsx.
+      (() => {
+        const saved = localStorage.getItem('theme');
+        const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.classList.add(dark ? 'dark' : 'light');
+      })();
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>
   <body>

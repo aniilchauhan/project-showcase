@@ -34,7 +34,7 @@ function Phone({ me, messages, onSend }: { me: Person; messages: Message[]; onSe
     <div className="min-w-0 flex flex-col rounded-[2rem] border-4 border-slate-900 overflow-hidden bg-rose-50 dark:border-slate-600 dark:bg-slate-950">
       <p className="px-5 py-3 font-semibold bg-white border-b border-rose-100 dark:bg-slate-900 dark:border-slate-800">{me}’s phone</p>
       <div ref={listRef} role="log" aria-label={`Messages on ${me}'s phone`} tabIndex={0} className="h-52 overflow-y-auto p-4 flex flex-col gap-2">
-        {messages.length === 0 && <p className="m-auto text-sm text-slate-500 dark:text-slate-400">No messages yet. Say hello!</p>}
+        {messages.length === 0 && <p className="m-auto text-sm text-slate-600 dark:text-slate-400">No messages yet. Say hello!</p>}
         {messages.map((m, i) => (
           <p
             key={i}

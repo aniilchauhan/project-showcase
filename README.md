@@ -6,10 +6,12 @@ Built with React 19, TypeScript, Vite and Tailwind CSS v4, and hosted on Netlify
 
 ## Features
 
-- Project pages with screenshots, highlights and tech stack
+- A page for every project, in its own colours, with the problem, how it works and the design decisions
+- One hands-on section made for each of Storyloom, Edu Pulse and Pauseframe, in `src/components/signatures/`
 - Small working demos of three apps, in `src/components/demos/`
 - Home page hero with an auto-playing, swipeable deck of every project, tinted to match the one in front
-- Short screen recordings of Storyloom, Edu Pulse and Pauseframe on their project pages
+- Short, silent screen recordings that play while on screen, and wait for a press of play when the visitor prefers reduced motion or saves data
+- A title, description and share image for every page, plus a sitemap and a 404 page, written during the build by `plugins/pages.ts`
 - Quick search with Ctrl/Cmd + K, plus category and technology filters
 - Contact form handled by Netlify Forms
 - Optional AI chat about the projects, using Gemini through a Netlify Function so the key stays on the server
@@ -19,7 +21,8 @@ Built with React 19, TypeScript, Vite and Tailwind CSS v4, and hosted on Netlify
 
 1. Put the images in `public/projects/`.
 2. Add an entry to `src/data/projects.ts`. The first image is the cover. Write only what the code really does in `story`.
-3. Set `liveUrl` only for a page that opens, and `githubRepo` only for a public repository.
+3. Optional: add its colours to `src/data/tones.ts`, and a 1200×630 share image named `public/og/<project id>.jpg`. Without one, the page shares the home image.
+4. Set `liveUrl` only for a page that opens, and `githubRepo` only for a public repository.
 
 ## Run locally
 
