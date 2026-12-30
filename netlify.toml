@@ -5,12 +5,6 @@
 [build.environment]
   NODE_VERSION = "22"
 
-# Let React Router handle page URLs such as /projects/storyloom.
-[[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
-
 [[headers]]
   for = "/*"
   [headers.values]
