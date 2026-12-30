@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, ExternalLink } from 'lucide-react';
 import { PROJECTS } from '../data/projects';
 import { toneBg, toneStyle, toneText } from '../data/tones';
 import { cn } from '../lib/utils';
@@ -33,16 +33,23 @@ function Panel({ project, wide }: { project: Project; wide: boolean }) {
     >
       <div className={cn('p-7 md:p-12 flex flex-col gap-5', wide && 'lg:pr-6 xl:p-16 xl:pr-8')}>
         <h3 className={cn('font-bold leading-[0.95] tracking-[-0.04em]', wide ? 'text-5xl md:text-7xl xl:text-8xl' : 'text-5xl md:text-6xl')}>
-          {/* The link covers the whole panel. Clicks on the video pass through to it. */}
+          {/* This link covers the whole panel. Clicks on the video pass through to it. */}
           <Link to={`/projects/${project.id}`} className="after:absolute after:inset-0 after:rounded-[inherit]">
             {project.title}
           </Link>
         </h3>
         <p className="text-lg md:text-xl leading-relaxed max-w-xl text-slate-800 dark:text-slate-200">{project.shortDescription}</p>
         {wide && <p className="text-lg leading-relaxed max-w-xl text-slate-800 dark:text-slate-200">{project.story.problem}</p>}
-        <span className={cn('flex items-center gap-2 text-lg font-bold', toneText)}>
-          See how it works <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1.5" />
-        </span>
+        <div className="flex flex-wrap items-center gap-x-8 gap-y-3 text-lg font-bold">
+          <span className={cn('flex items-center gap-2', toneText)}>
+            See how it works <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1.5" />
+          </span>
+          {project.liveUrl && (
+            <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" aria-label={`Open ${project.title}`} className="relative flex items-center gap-2 underline underline-offset-4 decoration-2 hover:no-underline">
+              Open the app <ExternalLink className="w-5 h-5" />
+            </a>
+          )}
+        </div>
       </div>
       {project.video && (
         <LoopVideo

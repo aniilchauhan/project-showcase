@@ -48,7 +48,7 @@ function Details({ project }: { project: Project }) {
               <div className="flex flex-wrap gap-3">
                 {project.liveUrl && (
                   <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className={solidButton}>
-                    Open project <ExternalLink className="w-5 h-5" />
+                    Open the app <ExternalLink className="w-5 h-5" />
                   </a>
                 )}
                 {project.githubRepo && <GitHubLink repo={project.githubRepo} />}
@@ -200,7 +200,7 @@ function GitHubLink({ repo }: { repo: string }) {
   }, [repo]);
 
   return (
-    <a href={`https://github.com/${repo}`} target="_blank" rel="noopener noreferrer" className={solidButton}>
+    <a href={`https://github.com/${repo}`} target="_blank" rel="noopener noreferrer" className={cn(lineButton, 'flex items-center gap-2')}>
       <Github className="w-5 h-5" /> View on GitHub
       {stats && stats.stars > 0 && (
         <span className="flex items-center gap-1 text-sm">

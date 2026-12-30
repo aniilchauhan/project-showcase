@@ -94,6 +94,7 @@ export const PROJECTS: Project[] = [
     },
     video: '/videos/pauseframe.mp4',
     images: ['/projects/pauseframe-1.webp', '/projects/pauseframe-2.webp', '/projects/pauseframe-3.webp'],
+    liveUrl: 'https://aniilchauhan.github.io/pauseframe/',
     githubRepo: 'aniilchauhan/pauseframe',
     category: 'Web App',
     tags: ['Design', 'Instagram', 'PWA'],
